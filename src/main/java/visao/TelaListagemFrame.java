@@ -18,6 +18,7 @@ public class TelaListagemFrame extends javax.swing.JFrame {
      */
     public TelaListagemFrame() {
         initComponents();
+        carregarTabelaProdutos(controller.listarProdutos());
     }
 
     /**
@@ -59,20 +60,27 @@ public class TelaListagemFrame extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tabelaProdutos);
 
         btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
 
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
 
         btnPessoas.setText("Pessoas");
+        btnPessoas.addActionListener(this::btnPessoasActionPerformed);
 
         btnVendas.setText("Vendas");
+        btnVendas.addActionListener(this::btnVendasActionPerformed);
 
         btnCadastro.setText("Cadastros");
+        btnCadastro.addActionListener(this::btnCadastroActionPerformed);
 
         labBuscarProduto.setText("Buscar Produto:");
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         btnAtual.setText("Atualizar");
+        btnAtual.addActionListener(this::btnAtualActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -131,6 +139,67 @@ public class TelaListagemFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscaActionPerformed
 
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        int linha = tabelaProdutos.getSelectedRow();
+        if (linha == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecione um produto na tabela.");
+            return;
+        }
+        int id = Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
+        String msg = controller.excluirProduto(id);
+        javax.swing.JOptionPane.showMessageDialog(this, msg);
+        carregarTabelaProdutos(controller.listarProdutos());
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        int linha = tabelaProdutos.getSelectedRow();
+        if (linha == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecione um produto na tabela.");
+            return;
+        }
+        int id = Integer.parseInt(tabelaProdutos.getValueAt(linha, 0).toString());
+        String nomeAtual = tabelaProdutos.getValueAt(linha, 1).toString();
+        String catAtual = tabelaProdutos.getValueAt(linha, 2).toString();
+        String precoAtual = tabelaProdutos.getValueAt(linha, 3).toString();
+        String situacaoAtual = tabelaProdutos.getValueAt(linha, 4).toString();
+
+        String novoNome = javax.swing.JOptionPane.showInputDialog(this, "Nome:", nomeAtual);
+        if (novoNome == null) return;
+        String novaCat = javax.swing.JOptionPane.showInputDialog(this, "Categoria:", catAtual);
+        if (novaCat == null) return;
+        String novoPreco = javax.swing.JOptionPane.showInputDialog(this, "Preço:", precoAtual);
+        if (novoPreco == null) return;
+
+        String msg = controller.editarProduto(id, novoNome, novaCat, novoPreco, situacaoAtual);
+        javax.swing.JOptionPane.showMessageDialog(this, msg);
+        carregarTabelaProdutos(controller.listarProdutos());
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnPessoasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPessoasActionPerformed
+        java.util.List<modelo.Pessoa> pessoas = controller.listarPessoas();
+        StringBuilder sb = new StringBuilder();
+        for (modelo.Pessoa p : pessoas) {
+            sb.append(p.descreverResumo()).append("\n");
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, sb.length() > 0 ? sb.toString() : "Nenhuma pessoa cadastrada.");
+    }//GEN-LAST:event_btnPessoasActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        carregarTabelaProdutos(controller.buscarProdutos(txtBusca.getText()));
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnAtualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualActionPerformed
+        txtBusca.setText(""); carregarTabelaProdutos(controller.listarProdutos());
+    }//GEN-LAST:event_btnAtualActionPerformed
+
+    private void btnCadastroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastroActionPerformed
+        TelaCadastroFrame t = new TelaCadastroFrame(); t.setLocationRelativeTo(this); t.setVisible(true);
+    }//GEN-LAST:event_btnCadastroActionPerformed
+
+    private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
+        TelaVendaFrame t = new TelaVendaFrame(); t.setLocationRelativeTo(this); t.setVisible(true);
+    }//GEN-LAST:event_btnVendasActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -169,4 +238,26 @@ public class TelaListagemFrame extends javax.swing.JFrame {
     private javax.swing.JTable tabelaProdutos;
     private javax.swing.JTextField txtBusca;
     // End of variables declaration//GEN-END:variables
+
+    private void carregarTabelaProdutos(java.util.List<modelo.Produto> lista) {
+        javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
+                new Object[]{"ID", "Nome", "Categoria", "Preço", "Situação"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        for (modelo.Produto p : lista) {
+            model.addRow(new Object[]{
+                p.getId(),
+                p.getNome(),
+                p.getCategoria(),
+                String.format("%.2f", p.getPreco()),
+                p.getSituacao()
+            });
+        }
+        tabelaProdutos.setModel(model);
+    }
+
 }
