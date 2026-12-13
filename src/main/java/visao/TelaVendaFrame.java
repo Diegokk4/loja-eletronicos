@@ -18,6 +18,7 @@ public class TelaVendaFrame extends javax.swing.JFrame {
      */
     public TelaVendaFrame() {
         initComponents();
+        carregarTabelaVendas();
     }
 
     /**
