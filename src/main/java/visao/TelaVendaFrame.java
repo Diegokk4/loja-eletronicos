@@ -17,8 +17,9 @@ public class TelaVendaFrame extends javax.swing.JFrame {
      * Creates new form TelaVendaFrame
      */
     public TelaVendaFrame() {
-        initComponents();
-        carregarTabelaVendas();
+    initComponents();
+    carregarCombos();
+    carregarTabelaVendas();
     }
 
     /**
@@ -33,17 +34,17 @@ public class TelaVendaFrame extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        txtIdProduto = new javax.swing.JTextField();
-        txtIdVendedor = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        txtIdCliente = new javax.swing.JTextField();
         btnRegistrarVenda = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaVendas = new javax.swing.JTable();
         btnEncerrarVendas = new javax.swing.JButton();
         btnAtualizarVenda = new javax.swing.JButton();
+        cmbProduto = new javax.swing.JComboBox<>();
+        cmbVendedor = new javax.swing.JComboBox<>();
+        cmbCliente = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("ID Produto:");
 
@@ -73,6 +74,12 @@ public class TelaVendaFrame extends javax.swing.JFrame {
         btnAtualizarVenda.setText("Atualizar Vendas");
         btnAtualizarVenda.addActionListener(this::btnAtualizarVendaActionPerformed);
 
+        cmbProduto.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbVendedor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -86,25 +93,24 @@ public class TelaVendaFrame extends javax.swing.JFrame {
                             .addComponent(jLabel1)
                             .addComponent(jLabel2))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtIdVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)
-                            .addComponent(txtIdProduto))
-                        .addGap(35, 35, 35)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(cmbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnRegistrarVenda))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(cmbProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtIdCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(btnRegistrarVenda, javax.swing.GroupLayout.Alignment.TRAILING))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 474, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 7, Short.MAX_VALUE))
+                                .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(84, 84, 84))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(btnAtualizarVenda)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnEncerrarVendas)
-                        .addContainerGap())))
+                        .addComponent(btnEncerrarVendas)))
+                .addGap(14, 14, 14))
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 487, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -112,14 +118,14 @@ public class TelaVendaFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(txtIdProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3)
-                    .addComponent(txtIdCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(txtIdVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRegistrarVenda))
+                    .addComponent(btnRegistrarVenda)
+                    .addComponent(cmbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -145,15 +151,16 @@ public class TelaVendaFrame extends javax.swing.JFrame {
 
     private void btnRegistrarVendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarVendaActionPerformed
         try {
-            int idProd = Integer.parseInt(txtIdProduto.getText().trim());
-            int idCli = Integer.parseInt(txtIdCliente.getText().trim());
-            int idVend = Integer.parseInt(txtIdVendedor.getText().trim());
-            String msg = controller.registrarVenda(idProd, idCli, idVend, java.time.LocalDateTime.now());
-            javax.swing.JOptionPane.showMessageDialog(this, msg);
-            carregarTabelaVendas();
-        } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Informe IDs numéricos válidos para produto, cliente e vendedor.");
-        }
+                      int idProd = extrairIdCombo(cmbProduto);
+                      int idCli = extrairIdCombo(cmbCliente);
+                      int idVend = extrairIdCombo(cmbVendedor);
+                      String msg = controller.registrarVenda(idProd, idCli, idVend, java.time.LocalDateTime.now());
+                      javax.swing.JOptionPane.showMessageDialog(this, msg);
+                      carregarCombos();
+                      carregarTabelaVendas();
+                  } catch (Exception e) {
+                      javax.swing.JOptionPane.showMessageDialog(this, "Selecione produto, cliente e vendedor válidos.");
+                  }
     }//GEN-LAST:event_btnRegistrarVendaActionPerformed
 
     private void btnEncerrarVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEncerrarVendasActionPerformed
@@ -169,6 +176,7 @@ public class TelaVendaFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEncerrarVendasActionPerformed
 
     private void btnAtualizarVendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarVendaActionPerformed
+        carregarCombos();
         carregarTabelaVendas();
     }//GEN-LAST:event_btnAtualizarVendaActionPerformed
 
@@ -201,15 +209,15 @@ public class TelaVendaFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnAtualizarVenda;
     private javax.swing.JButton btnEncerrarVendas;
     private javax.swing.JButton btnRegistrarVenda;
+    private javax.swing.JComboBox<String> cmbCliente;
+    private javax.swing.JComboBox<String> cmbProduto;
+    private javax.swing.JComboBox<String> cmbVendedor;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tabelaVendas;
-    private javax.swing.JTextField txtIdCliente;
-    private javax.swing.JTextField txtIdProduto;
-    private javax.swing.JTextField txtIdVendedor;
     // End of variables declaration//GEN-END:variables
 
     private void carregarTabelaVendas() {
@@ -234,4 +242,33 @@ public class TelaVendaFrame extends javax.swing.JFrame {
         }
         tabelaVendas.setModel(model);
     }
+    
+    private void carregarCombos() {
+        cmbProduto.removeAllItems();
+        for (modelo.Produto p : controller.listarProdutos()) {
+            cmbProduto.addItem(p.getId() + " - " + p.getNome() + " (" + p.getSituacao() + ")");
+        }
+
+        cmbCliente.removeAllItems();
+        cmbVendedor.removeAllItems();
+        for (modelo.Pessoa pes : controller.listarPessoas()) {
+            String item = pes.getId() + " - " + pes.getNome();
+            if ("CLIENTE".equalsIgnoreCase(pes.getTipo())) {
+                cmbCliente.addItem(item);
+            } else if ("VENDEDOR".equalsIgnoreCase(pes.getTipo())) {
+                cmbVendedor.addItem(item);
+            }
+        }
+    }
+
+    private int extrairIdCombo(javax.swing.JComboBox<String> combo) {
+        Object selecionado = combo.getSelectedItem();
+        if (selecionado == null) {
+            throw new IllegalArgumentException("Seleção vazia.");
+        }
+        String texto = selecionado.toString();
+        int separador = texto.indexOf(" - ");
+        return Integer.parseInt((separador > 0 ? texto.substring(0, separador) : texto).trim());
+    }
+    
 }
